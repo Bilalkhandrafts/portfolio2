@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime-accent: #ddfb55;
+  --color-tile: #d8d8d8;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fefefe;
+  color: #111;
+}
+
+:focus-visible {
+  outline: 2px solid #4b6210;
+  outline-offset: 4px;
+}
+
+.spark {
+  line-height: 1;
+  text-shadow: 1px 1px 0 #ddd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes brand-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.motion-mark-o {
+  offset-path: path("M7.2 22.8 L12 24 C19 24 24 29 28.3875 47 Q34.7 31.7 44.0625 47 Q50.8 37.8 58.3125 47 Q63.4 42.3 69 47 L76.9652 45.032");
+  offset-anchor: 0px 0px;
+  offset-rotate: 0deg;
+  animation: motion-mark-bounce 3.6s linear infinite;
+}
+
+@keyframes motion-mark-bounce {
+  0%, 12% { offset-distance: 0%; opacity: 1; }
+  82%, 92% { offset-distance: 100%; opacity: 1; }
+  97%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-mark-o { animation: none; offset-distance: 0%; }
+}
+
+.brand-marquee-track {
+  animation: brand-scroll 65s linear infinite;
+}
+
+.brand-marquee:hover .brand-marquee-track,
+.brand-marquee:focus-within .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .footer-scene .footer-bubble {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee { overflow-x: auto; }
+  .brand-marquee-track { animation: none; }
+  .brand-marquee-track > ul[aria-hidden="true"] { display: none; }
+}
+

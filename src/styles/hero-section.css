@@ -1,0 +1,634 @@
+/* Hero container and desktop composition. */
+.hero {
+  position: relative;
+  min-height: 720px;
+  height: calc(100svh - 12px);
+  overflow: hidden;
+  background: #fdfdfb;
+}
+
+/* Pill navigation and its decorative cat. */
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  width: 510px;
+  height: 64px;
+  margin: 49px auto 0;
+  padding: 6px 7px 6px 34px;
+  border: 1px solid #343434;
+  border-radius: 40px;
+  background: #f4f4f2;
+  font-size: 13px;
+}
+
+.nav > a:not(.contact-button) {
+  padding: 10px 0;
+}
+
+.home-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nav-cat {
+  position: absolute;
+  top: -35px;
+  right: 128px;
+  width: 85px;
+  height: 44px;
+}
+
+.contact-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-left: auto;
+  padding: 12px 28px;
+  border: 1px solid #222;
+  border-radius: 30px;
+  background: #dcfa37;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* The offset shadow appears only on hover. */
+.contact-button:hover {
+  box-shadow: 5px 5px 0 #242424;
+  transform: translate(-2px, -2px);
+}
+
+.contact-button span {
+  font-size: 17px;
+}
+
+/* Name, introduction, and flipping role label. */
+.intro {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: max-content;
+  max-width:95%;
+  margin: 74px auto 0;
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.name-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.name-wrap h1 {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.name-cat {
+  position: absolute;
+  width: 70px;
+  height: 90px;
+  top: -51px;
+  left: -7px;
+}
+
+.hero h1 {
+  font-size: clamp(72px, 8.4vw, 128px);
+  letter-spacing: -1px;
+  line-height: 1.03;
+  margin: 0;
+  font-weight: 700;
+}
+
+.intro p {
+  /* Match the heading's width without letting paragraph text widen the grid. */
+  contain: inline-size;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: clamp(15px, 1.5vw, 21px);
+  margin: 10px 0 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.intro-prefix {
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.role-space {
+  display: inline-grid;
+  border: 1px solid gray;
+  border-radius: 5px;
+  margin: auto;
+  background-color: #DCFA37;
+  padding-left: 3px;
+  padding-right: 3px;
+  flex: 1;
+  perspective: 600px;
+  min-width: 0;
+  text-align: center;
+}
+
+/* Invisible labels reserve the longest role's width so the sentence stays still. */
+.role-sizer,
+.role {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.role-sizer {
+  visibility: hidden;
+  font-weight: normal;
+  pointer-events: none;
+}
+
+.role {
+  display: block;
+  transform-origin: center;
+  color: black;
+  font-weight:normal;
+  animation: role-flip 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  right: -70px;
+  top: calc(100% + 17px);
+  font-size: 12px;
+}
+
+.scroll-cue svg {
+  width: 27px;
+  height: 30px;
+  color: #88ad00;
+}
+
+.cue-arrow {
+  padding-left: 6px;
+  font-size: 22px;
+}
+
+/* Decorative stars share one rotation animation. */
+.star {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  animation: spin 18s linear infinite;
+  z-index: 2;
+}
+
+.lime {
+  color: #a8df00;
+}
+
+.star-one {
+  left: 4.5%;
+  top: 23%;
+  width: 32px;
+}
+
+.star-two {
+  right: 9%;
+  top: 19%;
+  width: 38px;
+  animation-direction: reverse;
+}
+
+.star-three {
+  left: 22%;
+  top: 50%;
+  width: 38px;
+}
+
+.star-four {
+  right: 1px;
+  top: -10px;
+  width: 35px;
+}
+
+.star-five {
+  right: 17%;
+  bottom: 26%;
+  width: 34px;
+  animation-direction: reverse;
+}
+
+/* Two mountain copies travel horizontally behind the rider. */
+.landscape {
+  position: absolute;
+  bottom: 58px;
+  left: 0;
+  width: 100%;
+  height: 34%;
+  min-height: 240px;
+}
+
+.mountain-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: landscape 32s linear infinite;
+}
+
+.mountain-track svg {
+  display: block;
+  overflow: visible;
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  fill: none;
+  stroke: #343434;
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Keep the bike in place while individual SVG groups animate. */
+.bike-scene {
+  position: absolute;
+  z-index: 2;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 410px;
+  overflow: visible;
+}
+
+.motorcycle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Position the handwritten greeting above and to the right of the rider's head. */
+.rider-greeting {
+  position: absolute;
+  top: -28px;
+  left: 66%;
+  white-space: nowrap;
+  font-family: var(--font-playwrite-us-modern), cursive;
+  font-size: clamp(14px, 1.3vw, 19px);
+  font-weight: 400;
+  rotate: -8deg;
+  animation: greeting-bounce 1.6s ease-in-out infinite;
+}
+
+.wheel {
+  animation: spin 0.8s linear infinite;
+}
+
+.bike-bounce {
+  animation: bounce 0.32s ease-in-out infinite alternate;
+}
+
+.scarf {
+  transform-origin: 202.24px 60px;
+  animation: flutter 0.5s ease-in-out infinite alternate;
+}
+
+/* Moving road markings and staggered dust trails suggest forward motion. */
+.road {
+  position: absolute;
+  bottom: 58px;
+  width: 100%;
+  height: 1px;
+  background: #333;
+  display: flex;
+  justify-content: space-around;
+}
+
+.road span {
+  width: 35px;
+  height: 1px;
+  background: #777;
+  transform: translateY(8px);
+  animation: road 1.1s linear infinite;
+}
+
+.road span:nth-child(2n) {
+  width: 14px;
+  transform: translateY(16px);
+}
+
+.road-dust {
+  position: absolute;
+  bottom: 75px;
+  left: calc(50% - 150px);
+}
+
+.road-dust i {
+  position: absolute;
+  width: 30px;
+  height: 1px;
+  background: #555;
+  animation: dust 0.9s linear infinite;
+}
+
+.road-dust i:nth-child(2) {
+  top: -12px;
+  animation-delay: 0.3s;
+}
+
+.road-dust i:nth-child(3) {
+  top: 7px;
+  animation-delay: 0.6s;
+}
+
+/* Roadside character and floating speech bubble. */
+.little-friend {
+  position: absolute;
+  bottom: 58px;
+  right: 20%;
+  width: 70px;
+  height: 85px;
+}
+
+/* Animate the supplied cow and speech bubble as one illustration. */
+.little-friend svg {
+  animation: bob 3s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
+}
+
+/* Footer with the temporary contact scroll target. */
+.hero-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #777;
+}
+
+.hero-footer span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-footer i {
+  width: 6px;
+  height: 6px;
+  background: #b3db28;
+  border-radius: 50%;
+}
+
+/* Animation definitions. Durations are set on the corresponding selectors above. */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes landscape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes road {
+  to {
+    translate: -180px 0;
+  }
+}
+
+@keyframes bounce {
+  to {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes flutter {
+  from {
+    transform: skewY(-5deg) scaleY(0.92);
+  }
+  to {
+    transform: skewY(6deg) scaleY(1.07);
+  }
+}
+
+@keyframes role-flip {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dust {
+  from {
+    translate: 0 0;
+    opacity: 0.8;
+  }
+  to {
+    translate: -65px 1px;
+    opacity: 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes greeting-bounce {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* Semibold title for desktop; retain the existing mobile heading weight. */
+@media (min-width: 701px) {
+  .name-wrap h1 {
+    font-weight: 600;
+  }
+}
+
+/* Larger desktop screens. */
+@media (min-width: 1600px) {
+  .intro {
+    margin-top: 100px;
+  }
+  .bike-scene {
+    width: 460px;
+  }
+}
+
+/* Short desktop windows. */
+@media (max-height: 760px) and (min-width: 701px) {
+  .hero {
+    min-height: 620px;
+  }
+  .nav {
+    margin-top: 35px;
+  }
+  .intro {
+    margin-top: 58px;
+  }
+  .hero h1 {
+    font-size: 94px;
+  }
+  .bike-scene {
+    width: 350px;
+  }
+  .landscape {
+    height: 32%;
+    min-height: 200px;
+  }
+}
+
+/* Mobile layout: keep both intro lines aligned and scale the scenery. */
+@media (max-width: 700px) {
+  .hero {
+    margin: 4px;
+    height: calc(100svh - 8px);
+    min-height: 700px;
+  }
+  .nav {
+    width: 86%;
+    height: 57px;
+    margin-top: 43px;
+    padding-left: 22px;
+    gap: 24px;
+    font-size: 12px;
+  }
+  .contact-button {
+    padding: 13px 19px;
+    gap: 12px;
+  }
+  .nav-cat {
+    right: 95px;
+    width: 70px;
+    height: 36px;
+    top: -30px;
+  }
+  .intro {
+    margin-top: 104px;
+    width: max-content;
+  }
+  .hero h1 {
+    font-size: clamp(60px, 14vw, 96px);
+    letter-spacing: -4px;
+  }
+  .name-cat {
+    width: 40px;
+    height: 31px;
+    top: -27px;
+  }
+  .intro p {
+    font-size: clamp(10px, 3vw, 18px);
+    gap: 0.35em;
+    margin-top: 17px;
+  }
+  .role-space {
+    min-width: 0;
+    text-align: right;
+    font-size: inherit;
+  }
+  .scroll-cue {
+    right: 14%;
+    top: calc(100% + 25px);
+    font-size: 11px;
+  }
+  .star-one {
+    top: 23%;
+    left: 8%;
+    width: 25px;
+  }
+  .star-two {
+    top: 21%;
+    right: 8%;
+    width: 29px;
+  }
+  .star-three {
+    top: 52%;
+    left: 12%;
+    width: 27px;
+  }
+  .star-four {
+    top: -24px;
+    right: 4px;
+    width: 24px;
+  }
+  .star-five {
+    right: 10%;
+    bottom: 27%;
+    width: 27px;
+  }
+  .landscape {
+    height: 25%;
+    min-height: 180px;
+    bottom: 54px;
+    width: 180%;
+  }
+  .bike-scene {
+    width: 335px;
+    bottom: 52px;
+    left: 45%;
+  }
+  .little-friend {
+    right: 8%;
+    width: 47px;
+    height: 65px;
+    bottom: 54px;
+  }
+  .road {
+    bottom: 54px;
+  }
+  .hero-footer {
+    height: 53px;
+    padding: 0 15px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  .hero-footer span:first-child {
+    max-width: 125px;
+    line-height: 1.5;
+  }
+  .hero-footer span:last-child {
+    max-width: 145px;
+    line-height: 1.5;
+    gap: 6px;
+  }
+  .road-dust {
+    bottom: 70px;
+  }
+}
+
+/* Respect the visitor’s operating-system motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
