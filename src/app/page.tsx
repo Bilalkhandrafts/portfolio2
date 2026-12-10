@@ -3,6 +3,7 @@ import { ContactFooter } from "@/components/footer/contact-footer";
 import HeroSection from "@/components/hero/HeroSection";
 
 import { ProjectGallery } from "@/components/gallery/project-gallery";
+import { UiCarousel } from "@/components/gallery/ui-carousel";
 import { collections } from "@/content/portfolio";
 
 export default function Home() {
@@ -20,7 +21,11 @@ export default function Home() {
         className="mx-auto mt-12 max-w-[87rem] space-y-12 px-5 sm:mt-20 sm:space-y-20 sm:px-[5.5%]"
       >
         {collections.map((collection) => (
-          <ProjectGallery key={collection.id} collection={collection} />
+          collection.id === "ui" ? (
+            <UiCarousel key={collection.id} collection={collection} />
+          ) : (
+            <ProjectGallery key={collection.id} collection={collection} />
+          )
         ))}
         <Brands />
       </main>

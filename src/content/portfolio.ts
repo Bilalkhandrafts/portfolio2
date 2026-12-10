@@ -2,6 +2,7 @@ export type Project = {
   title: string;
   description?: string;
   image?: string;
+  imageHeight?: number;
   thumbnail?: string;
   video?: string;
   preview?: string;
@@ -89,9 +90,18 @@ export const collections: readonly Collection[] = [
     slots: 1,
     projects: [
       {
-        title: "Bilal Khan — Portfolio UI concept",
-        image: "/ui/portfolio-showcase.png",
-        description: "A desktop and mobile portfolio concept bringing together video edits, motion, graphics, and social media design.",
+        title: "WrathCode ? Crypto Exchange",
+        image: "/ui/wrathcode-crypto.webp",
+        imageHeight: 10062,
+        description: "WrathCode crypto exchange website UI with purple gradients, trading features, and service sections.",
+        href: "https://wrathcode.com/",
+      },
+      {
+        title: "WrathCode ? Web & App Development",
+        image: "/ui/wrathcode-web.webp",
+        imageHeight: 8556,
+        description: "WrathCode web and mobile app development website UI with service cards, a process timeline, and industry showcases.",
+        href: "https://wrathcode.in/",
       },
     ],
   },

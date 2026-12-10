@@ -82,7 +82,9 @@ Use a unique title within each collection. The `image` field serves as a poster 
 
 For graphics, use a small WebP `thumbnail` for gallery cards and a larger WebP `image` for the detail view. Existing optimized assets live in `public/graphics/optimized/`; the original artwork remains in `public/graphics/`. If `thumbnail` is omitted, gallery cards use `image`.
 
-Each collection's `slots` value controls how many projects appear on the page. The existing video and graphics sections show four projects each, while the UI section shows one. The More button opens the full collection. The `layout` field accepts `portrait`, `square`, or `wide`.
+Each gallery collection's `slots` value controls how many projects appear on the page. The existing video and graphics sections show four projects each; their More button opens the full collection. The `layout` field accepts `portrait`, `square`, or `wide`.
+
+The UI section uses a manually controlled carousel showing all of its projects. Visitors can scroll each screenshot, select slides with arrows or dots, and open each project's `href` using View live site. Set `imageHeight` to the image height at its 1200-pixel export width to reserve the correct aspect ratio.
 
 For videos, set `preview` to a short, silent clip under `public/videos/previews/` and keep `video` pointing to the full video. Preview clips load near the viewport and play on hover or keyboard focus. Generate a preview with FFmpeg:
 
