@@ -56,15 +56,15 @@ body {
   animation: brand-scroll 65s linear infinite;
 }
 
-.brand-marquee:hover .brand-marquee-track,
-.brand-marquee:focus-within .brand-marquee-track {
-  animation-play-state: paused;
-}
-
 @media (max-width: 639px) {
   .footer-scene .footer-bubble {
     visibility: hidden;
   }
+}
+
+.brand-marquee:hover .brand-marquee-track,
+.brand-marquee:focus-within .brand-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

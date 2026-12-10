@@ -13,7 +13,7 @@ const HeroSection=()=> {
         <a href="#home" className="home-link">
           Home
         </a>
-        <a href="#intro">About</a>
+        <a href="#video-edits">About</a>
         <a href="#contact" className="contact-button">
           Contact me
         </a>
