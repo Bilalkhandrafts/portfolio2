@@ -1,19 +1,19 @@
 import { Cat, NavigationCat, Star } from "./HeroDecorations";
 import FlippingRole from "./FlippingRole";
 import AnimatedLandscape from "./AnimatedLandscape";
+import { AboutDialog } from "../about/about-dialog";
 
 
 /** Assembles the portfolio hero; presentation and animation live in hero-section.css. */
 const HeroSection=()=> {
   return (
     <header id="home" className="hero">
-      {/* Navigation anchors stay within the hero until more sections are added. */}
       <nav aria-label="Main navigation" className="nav">
         <NavigationCat className="nav-cat" />
         <a href="#home" className="home-link">
           Home
         </a>
-        <a href="#video-edits">About</a>
+        <AboutDialog />
         <a href="#contact" className="contact-button">
           Contact me
         </a>
