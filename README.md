@@ -80,7 +80,15 @@ Place media in the appropriate folder under `public/`, then edit the matching co
 
 Use a unique title within each collection. The `image` field serves as a poster for video projects or as the main artwork for image projects. An optional `href` adds a View project link to the detail dialog.
 
+For graphics, use a small WebP `thumbnail` for gallery cards and a larger WebP `image` for the detail view. Existing optimized assets live in `public/graphics/optimized/`; the original artwork remains in `public/graphics/`. If `thumbnail` is omitted, gallery cards use `image`.
+
 Each collection's `slots` value controls how many projects appear on the page. The existing video and graphics sections show four projects each, while the UI section shows one. The More button opens the full collection. The `layout` field accepts `portrait`, `square`, or `wide`.
+
+For videos, set `preview` to a short, silent clip under `public/videos/previews/` and keep `video` pointing to the full video. Preview clips load near the viewport and play on hover or keyboard focus. Generate a preview with FFmpeg:
+
+```sh
+ffmpeg -i public/videos/project.mp4 -t 8 -an -vf "scale=360:-2,fps=30" -c:v libx264 -preset fast -crf 27 -maxrate 650k -bufsize 1300k -pix_fmt yuv420p -movflags +faststart public/videos/previews/project.mp4
+```
 
 ### Update identity and styling
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Collection, Project } from "@/content/portfolio";
 import { MotionMark } from "@/components/illustrations/motion-mark";
+import { VideoPreview } from "./video-preview";
 
 function PlayIcon() {
   return (
@@ -27,6 +28,7 @@ const shapes = {
 
 export function ProjectGallery({ collection }: { collection: Collection }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const activePreview = useRef<HTMLVideoElement | null>(null);
   const [selected, setSelected] = useState<Project | "all" | null>(null);
   const { id, label, heading, projects, slots, layout, decoration } =
     collection;
@@ -40,14 +42,20 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
 
   function startPreview(button: HTMLButtonElement) {
     const video = button.querySelector("video");
-    if (video) void video.play().catch(() => {});
+    if (video) {
+      if (activePreview.current && activePreview.current !== video) {
+        activePreview.current.pause();
+      }
+      activePreview.current = video;
+      void video.play().catch(() => {});
+    }
   }
 
   function stopPreview(button: HTMLButtonElement) {
     const video = button.querySelector("video");
     if (video) {
       video.pause();
-      video.currentTime = 0;
+      // Keep the buffered position so re-entering a card doesn't seek again.
     }
   }
 
@@ -69,7 +77,7 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
       >
         {project.image && !project.video && (
           <Image
-            src={project.image}
+            src={project.thumbnail ?? project.image}
             alt=""
             fill
             sizes={layout === "wide" ? "90vw" : "(max-width: 639px) 45vw, 22vw"}
@@ -81,15 +89,9 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
           />
         )}
         {project.video && (
-          <video
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
-            src={project.video}
+          <VideoPreview
+            src={project.preview ?? project.video}
             poster={project.image}
-            muted
-            loop
-            playsInline
-            preload="none"
           />
         )}
         {project.video && (
@@ -192,7 +194,7 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
                     {id === "graphics" && project.image && (
                       <span className="relative mb-2 block aspect-square">
                         <Image
-                          src={project.image}
+                          src={project.thumbnail ?? project.image}
                           alt=""
                           fill
                           sizes="(max-width: 639px) 38vw, 260px"
@@ -214,6 +216,7 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
           <div className="space-y-4">
             {selected.video && (
               <video
+                key={selected.video}
                 className="max-h-[55dvh] w-full rounded-lg bg-black"
                 controls
                 playsInline
@@ -224,6 +227,7 @@ export function ProjectGallery({ collection }: { collection: Collection }) {
             {selected.image && !selected.video && (
               <Image
                 src={selected.image}
+                loading="eager"
                 alt={selected.title}
                 width={900}
                 height={600}
