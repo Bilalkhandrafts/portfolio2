@@ -2,6 +2,7 @@ import { Cat, NavigationCat, Star } from "./HeroDecorations";
 import FlippingRole from "./FlippingRole";
 import AnimatedLandscape from "./AnimatedLandscape";
 import { AboutDialog } from "../about/about-dialog";
+import { ContactDialog } from "../footer/contact-dialog";
 
 
 /** Assembles the portfolio hero; presentation and animation live in hero-section.css. */
@@ -14,9 +15,7 @@ const HeroSection=()=> {
           Home
         </a>
         <AboutDialog />
-        <a href="#contact" className="contact-button">
-          Contact me
-        </a>
+        <ContactDialog />
       </nav>
       <Star className="star-one" />
       <Star className="star-two lime" />

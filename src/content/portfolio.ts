@@ -90,14 +90,14 @@ export const collections: readonly Collection[] = [
     slots: 1,
     projects: [
       {
-        title: "WrathCode ? Crypto Exchange",
+        title: "UI Design for WrathCode ? Crypto Exchange",
         image: "/ui/wrathcode-crypto.webp",
         imageHeight: 10062,
         description: "WrathCode crypto exchange website UI with purple gradients, trading features, and service sections.",
         href: "https://wrathcode.com/",
       },
       {
-        title: "WrathCode ? Web & App Development",
+        title: "UI Design for WrathCode ? Web & App Development",
         image: "/ui/wrathcode-web.webp",
         imageHeight: 8556,
         description: "WrathCode web and mobile app development website UI with service cards, a process timeline, and industry showcases.",

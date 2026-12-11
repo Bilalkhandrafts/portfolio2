@@ -8,13 +8,19 @@ export function ContactFooter() {
       aria-labelledby="contact-title"
       className="relative mx-auto mt-14 max-w-360 scroll-mt-8 sm:mt-20"
     >
-      <div className="relative mx-auto aspect-[590/420] w-[72%] sm:static sm:aspect-auto sm:w-full">
+      <div className="relative mx-auto aspect-590/420 w-[72%] sm:static sm:aspect-auto sm:w-full">
         <svg
           aria-hidden="true"
           viewBox="440 60 590 420"
           fill="none"
-          className="absolute inset-0 h-full w-full sm:hidden"
+          className="absolute inset-0 h-full w-full overflow-visible sm:hidden"
         >
+          <path
+            d="M1051.31 225.086L1107.32 240.551M1023.86 138.114L1073.9 116.643M979.74 58.2983L1007.12 7.04832"
+            stroke="#111111"
+            strokeWidth="6.35232"
+            strokeLinecap="round"
+          />
           <path
             d="M503.445 208.715C456.037 90.1952 681.225 19.0833 752.337 113.899C859.005 30.9353 1036.78 137.603 953.821 244.271C1048.64 327.235 894.561 445.755 799.745 386.495C716.781 493.163 503.445 445.755 539.001 350.939C432.333 339.087 420.481 232.419 503.445 208.715Z"
             fill="white"

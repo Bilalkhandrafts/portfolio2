@@ -664,10 +664,12 @@ export function ContactScene({ className }: { className?: string }) {
       />
       <path
         d="M1051.31 225.086L1107.32 240.551ZM1023.86 138.114L1073.9 116.643ZM979.74 58.2983L1007.12 7.04832Z"
+        className="footer-bubble-accents"
         fill="black"
       />
       <path
         d="M1051.31 225.086L1107.32 240.551M1023.86 138.114L1073.9 116.643M979.74 58.2983L1007.12 7.04832"
+        className="footer-bubble-accents"
         strokeWidth="6.35232"
         strokeLinecap="round"
         stroke="#111111"

@@ -57,7 +57,8 @@ body {
 }
 
 @media (max-width: 639px) {
-  .footer-scene .footer-bubble {
+  .footer-scene .footer-bubble,
+  .footer-scene .footer-bubble-accents {
     visibility: hidden;
   }
 }
